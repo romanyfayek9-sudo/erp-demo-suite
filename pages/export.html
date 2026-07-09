@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Certified Export Center — ERP Foundation Suite</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/responsive.css">
+
+</head>
+<body>
+<nav class="site-nav">
+  <div class="wrap">
+    <a href="../index.html" class="brand">
+      <svg class="mark" viewBox="0 0 26 26" fill="none"><rect x="1" y="1" width="24" height="24" rx="6" stroke="#B8863B" stroke-width="1.6"/><path d="M7 13.5L11 17.5L19 8.5" stroke="#B8863B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>ERP Foundation Suite<small>PRE-IMPLEMENTATION PLATFORM</small></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="../index.html" data-nav="index.html">Home</a></li>
+      <li><a href="why.html" data-nav="why.html">Why Projects Fail</a></li>
+      <li><a href="methodology.html" data-nav="methodology.html">Methodology</a></li>
+      <li><a href="platform.html" data-nav="platform.html">Platform</a></li>
+      <li><a href="architecture.html" data-nav="architecture.html">Architecture</a></li>
+      <li><a href="survey.html" data-nav="survey.html">Demo</a></li>
+      <li><a href="contact.html" class="nav-cta" data-nav="contact.html">Request Demo</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div style="background:var(--ink-2); border-bottom:1px solid var(--line-dark);"><div class="wrap" style="display:flex; gap:0; overflow-x:auto;"><a href="platform.html" style="padding:14px 18px; font-family:var(--f-mono); font-size:12.5px; color:var(--gold-light); white-space:nowrap; border-right:1px solid var(--line-dark);">&larr; Platform</a><a href="validation.html" style="padding:14px 18px; font-family:var(--f-mono); font-size:12.5px; color:rgba(247,248,250,0.6); border-bottom:2px solid transparent; white-space:nowrap;">Validation Center</a><a href="import.html" style="padding:14px 18px; font-family:var(--f-mono); font-size:12.5px; color:rgba(247,248,250,0.6); border-bottom:2px solid transparent; white-space:nowrap;">Import Center</a><a href="export.html" style="padding:14px 18px; font-family:var(--f-mono); font-size:12.5px; color:var(--gold-light); border-bottom:2px solid var(--gold); white-space:nowrap;">Export Center</a><a href="mapping.html" style="padding:14px 18px; font-family:var(--f-mono); font-size:12.5px; color:rgba(247,248,250,0.6); border-bottom:2px solid transparent; white-space:nowrap;">Mapping Engine</a><a href="connectors.html" style="padding:14px 18px; font-family:var(--f-mono); font-size:12.5px; color:rgba(247,248,250,0.6); border-bottom:2px solid transparent; white-space:nowrap;">Connector Marketplace</a><a href="api-keys.html" style="padding:14px 18px; font-family:var(--f-mono); font-size:12.5px; color:rgba(247,248,250,0.6); border-bottom:2px solid transparent; white-space:nowrap;">Integration Hub</a><a href="settings.html" style="padding:14px 18px; font-family:var(--f-mono); font-size:12.5px; color:rgba(247,248,250,0.6); border-bottom:2px solid transparent; white-space:nowrap;">Settings</a><a href="analytics.html" style="padding:14px 18px; font-family:var(--f-mono); font-size:12.5px; color:rgba(247,248,250,0.6); border-bottom:2px solid transparent; white-space:nowrap;">Analytics</a></div></div>
+<section class="page-hero" style="padding:44px 0 30px;">
+  <div class="wrap">
+    <div class="breadcrumb"><a href="../index.html">Home</a> / Platform / Certified Export Center</div>
+    <div class="eyebrow">DATA OPERATIONS &middot; 07</div>
+    <h1 style="font-size:clamp(26px,3.4vw,36px);">Certified Export Center</h1>
+    <p>Only records that passed certification leave the platform. Every export is logged with a timestamp and record count &mdash; a real audit trail.</p>
+  </div>
+</section>
+
+<section style="padding-top:10px;">
+  <div class="wrap">
+    <div class="grid grid-2" style="align-items:start; gap:28px;">
+      <div class="card">
+        <h3 style="margin-bottom:4px;">Exportable Records</h3>
+        <p style="margin-bottom:16px;" id="eligibleCount">0 certified (Verified) records ready.</p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" id="btnExportJson">Export as JSON ↓</button>
+          <button class="btn btn-outline btn-sm" id="btnExportCsv">Export as CSV ↓</button>
+        </div>
+        <div class="divider"></div>
+        <h4 style="font-family:var(--f-mono); font-size:12px; text-transform:uppercase; letter-spacing:0.06em; color:var(--slate-60); margin-bottom:12px;">Migration Batch</h4>
+        <p id="batchInfo" style="color:var(--slate-60); font-size:14px;">No batch generated yet.</p>
+        <button class="btn btn-outline btn-sm" id="btnExportBatch" style="margin-top:10px;" disabled>Export Batch (JSON) ↓</button>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:14px;">Export Audit Log</h3>
+        <div class="table-wrap" style="border:none;">
+          <table>
+            <thead><tr><th>Timestamp</th><th>Format</th><th>Records</th></tr></thead>
+            <tbody id="logRows"><tr><td colspan="3" style="color:var(--slate-60);">No exports yet.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-bottom">
+      <span>&copy; 2026 ERP Foundation Suite. Prototype v1.0 &mdash; demo environment.</span>
+      <span>Build Trust Before Go-Live.</span>
+    </div>
+  </div>
+</footer>
+<script src="../js/app.js"></script>
+<script src="../js/demo.js"></script>
+
+<script>
+(function(){
+  function eligible(){ return EFS.getSurveys().filter(function(r){ return r.status==='VERIFIED'; }); }
+
+  function download(filename, content, mime){
+    var blob = new Blob([content], {type: mime});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  function logExport(format, count){
+    var log = EFS.load(EFS.KEYS.EXPORT_LOG, []);
+    log.unshift({ ts: new Date().toISOString().slice(0,16).replace('T',' '), format: format, count: count });
+    EFS.save(EFS.KEYS.EXPORT_LOG, log.slice(0,20));
+    renderLog();
+  }
+
+  function renderLog(){
+    var log = EFS.load(EFS.KEYS.EXPORT_LOG, []);
+    document.getElementById('logRows').innerHTML = log.map(function(l){
+      return '<tr><td class="mono">'+l.ts+'</td><td><span class="badge badge-blue">'+l.format+'</span></td><td class="mono">'+l.count+'</td></tr>';
+    }).join('') || '<tr><td colspan="3" style="color:var(--slate-60);">No exports yet.</td></tr>';
+  }
+
+  function renderBatch(){
+    var batch = EFS.load(EFS.KEYS.BATCH, null);
+    var btn = document.getElementById('btnExportBatch');
+    if(!batch){ document.getElementById('batchInfo').textContent = 'No batch generated yet. Visit Migration Batch in the demo.'; btn.disabled = true; return; }
+    document.getElementById('batchInfo').innerHTML = batch.batchNo + ' &middot; ' + batch.lines.length + ' lines &middot; status: ' + batch.status;
+    btn.disabled = false;
+    btn.onclick = function(){
+      download(batch.batchNo + '.json', JSON.stringify(batch, null, 2), 'application/json');
+      logExport('Batch JSON', batch.lines.length);
+    };
+  }
+
+  function render(){
+    var rows = eligible();
+    document.getElementById('eligibleCount').textContent = rows.length + ' certified (Verified) record' + (rows.length===1?'':'s') + ' ready.';
+
+    document.getElementById('btnExportJson').onclick = function(){
+      download('efs-certified-export.json', JSON.stringify(rows, null, 2), 'application/json');
+      logExport('JSON', rows.length);
+    };
+    document.getElementById('btnExportCsv').onclick = function(){
+      var header = 'id,location,raw,qty,unit,sku,confidence\n';
+      var csv = header + rows.map(function(r){ return [r.id,r.location,'"'+r.raw+'"',r.qty,r.unit,r.sku,r.confidence].join(','); }).join('\n');
+      download('efs-certified-export.csv', csv, 'text/csv');
+      logExport('CSV', rows.length);
+    };
+
+    renderBatch();
+    renderLog();
+  }
+  render();
+})();
+</script>
+
+</body>
+</html>

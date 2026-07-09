@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Executive Dashboard — ERP Foundation Suite</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/responsive.css">
+
+</head>
+<body>
+<nav class="site-nav">
+  <div class="wrap">
+    <a href="../index.html" class="brand">
+      <svg class="mark" viewBox="0 0 26 26" fill="none"><rect x="1" y="1" width="24" height="24" rx="6" stroke="#B8863B" stroke-width="1.6"/><path d="M7 13.5L11 17.5L19 8.5" stroke="#B8863B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>ERP Foundation Suite<small>PRE-IMPLEMENTATION PLATFORM</small></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="../index.html" data-nav="index.html">Home</a></li>
+      <li><a href="why.html" data-nav="why.html">Why Projects Fail</a></li>
+      <li><a href="methodology.html" data-nav="methodology.html">Methodology</a></li>
+      <li><a href="platform.html" data-nav="platform.html">Platform</a></li>
+      <li><a href="architecture.html" data-nav="architecture.html">Architecture</a></li>
+      <li><a href="survey.html" data-nav="survey.html">Demo</a></li>
+      <li><a href="contact.html" class="nav-cta" data-nav="contact.html">Request Demo</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div style="background:var(--ink-2); border-bottom:1px solid var(--line-dark);"><div class="wrap" style="display:flex; gap:0; overflow-x:auto;"><a href="survey.html" style="padding:14px 18px; font-family:var(--f-mono); font-size:12.5px; color:rgba(247,248,250,0.6); border-bottom:2px solid transparent; white-space:nowrap;">01 &middot; Survey &amp; AI Matching</a><a href="supervisor.html" style="padding:14px 18px; font-family:var(--f-mono); font-size:12.5px; color:rgba(247,248,250,0.6); border-bottom:2px solid transparent; white-space:nowrap;">02 &middot; Supervisor Review</a><a href="dashboard.html" style="padding:14px 18px; font-family:var(--f-mono); font-size:12.5px; color:var(--gold-light); border-bottom:2px solid var(--gold); white-space:nowrap;">03 &middot; Executive Dashboard</a><a href="costing.html" style="padding:14px 18px; font-family:var(--f-mono); font-size:12.5px; color:rgba(247,248,250,0.6); border-bottom:2px solid transparent; white-space:nowrap;">04 &middot; Cost Assignment</a><a href="migration.html" style="padding:14px 18px; font-family:var(--f-mono); font-size:12.5px; color:rgba(247,248,250,0.6); border-bottom:2px solid transparent; white-space:nowrap;">05 &middot; Migration Batch</a></div></div>
+<section class="page-hero" style="padding:44px 0 30px;">
+  <div class="wrap">
+    <div class="breadcrumb"><a href="../index.html">Home</a> / Demo / Executive Dashboard</div>
+    <div class="eyebrow">COMMAND &amp; CONTROL</div>
+    <h1 style="font-size:clamp(26px,3.4vw,36px);">Executive Dashboard</h1>
+    <p>One composite Foundation Readiness Score, computed live from every survey, match, and review decision made in this demo.</p>
+  </div>
+</section>
+
+<section style="padding:0 0 20px;">
+  <div class="wrap">
+    <div class="card-dark card" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:24px;">
+      <div>
+        <div class="eyebrow">FOUNDATION READINESS SCORE</div>
+        <div style="font-family:var(--f-display); font-size:56px; font-weight:600; margin:10px 0 4px;" id="readinessScore">—</div>
+        <div style="font-family:var(--f-mono); font-size:12.5px; color:rgba(247,248,250,0.6);" id="readinessLabel">Calculating…</div>
+      </div>
+      <div style="max-width:340px;">
+        <p style="color:rgba(247,248,250,0.65); font-size:13.5px;">Composite of survey coverage, matching quality, and open reconciliation issues. Must clear the certification threshold before Migration Batch approval.</p>
+      </div>
+      <div style="min-width:200px;">
+        <input type="text" id="globalSearch" placeholder="⌕ Global search — SKU, location, ID…" style="background:rgba(247,248,250,0.06); border-color:var(--line-dark); color:var(--paper);">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:20px;">
+  <div class="wrap">
+    <div class="grid grid-4" style="margin-bottom:32px;">
+      <div class="kpi-tile"><div class="kpi-label">Survey Progress</div><div class="kpi-value" id="kSurvey">0%</div><div class="progress-bar"><span id="pSurvey" style="width:0%;"></span></div></div>
+      <div class="kpi-tile"><div class="kpi-label">Matching Rate</div><div class="kpi-value" id="kMatch">0%</div><div class="progress-bar"><span id="pMatch" style="width:0%;"></span></div></div>
+      <div class="kpi-tile"><div class="kpi-label">Verified Records</div><div class="kpi-value" id="kVerified">0</div><div class="kpi-delta up">of <span id="kTotal">0</span> total</div></div>
+      <div class="kpi-tile"><div class="kpi-label">Pending Review</div><div class="kpi-value" id="kPending">0</div><div class="kpi-delta down">needs supervisor</div></div>
+      <div class="kpi-tile"><div class="kpi-label">Duplicate Items</div><div class="kpi-value" id="kDupes">0</div><div class="kpi-delta down">flagged by Validation Center</div></div>
+      <div class="kpi-tile"><div class="kpi-label">Mixed Locations</div><div class="kpi-value" id="kMixed">0</div><div class="kpi-delta down">unlabeled / unclassified</div></div>
+      <div class="kpi-tile"><div class="kpi-label">Migration Batch</div><div class="kpi-value" id="kBatch" style="font-size:22px;">Not started</div><div class="kpi-delta">see Migration stage</div></div>
+      <div class="kpi-tile"><div class="kpi-label">Unified Status</div><div class="kpi-value" style="font-size:22px;">5 states</div><div class="kpi-delta">Draft → Certified</div></div>
+    </div>
+
+    <div class="grid grid-2" style="align-items:start;">
+      <div class="card">
+        <h4 style="font-family:var(--f-mono); font-size:12px; text-transform:uppercase; letter-spacing:0.06em; color:var(--slate-60); margin-bottom:18px;">Advanced Analytics — Records by Status</h4>
+        <svg id="statusChart" viewBox="0 0 460 220" width="100%" height="220"></svg>
+      </div>
+      <div class="card">
+        <h4 style="font-family:var(--f-mono); font-size:12px; text-transform:uppercase; letter-spacing:0.06em; color:var(--slate-60); margin-bottom:18px;">Search Results</h4>
+        <div class="table-wrap" style="border:none;">
+          <table>
+            <thead><tr><th>ID</th><th>Location</th><th>SKU</th><th>Status</th></tr></thead>
+            <tbody id="searchRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:26px; text-align:right;">
+      <button class="btn btn-outline btn-sm" id="btnReset">Reset Demo Data</button>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-bottom">
+      <span>&copy; 2026 ERP Foundation Suite. Prototype v1.0 &mdash; demo environment.</span>
+      <span>Build Trust Before Go-Live.</span>
+    </div>
+  </div>
+</footer>
+<script src="../js/app.js"></script>
+<script src="../js/demo.js"></script>
+
+<script>
+(function(){
+  function bar(x, w, h, maxH, color, label, value){
+    var y = 180 - h;
+    return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="4" fill="'+color+'"></rect>' +
+      '<text x="'+(x+w/2)+'" y="'+(y-8)+'" text-anchor="middle" font-family="IBM Plex Mono" font-size="12" fill="#1B2431">'+value+'</text>' +
+      '<text x="'+(x+w/2)+'" y="202" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#5B6779">'+label+'</text>';
+  }
+
+  function renderChart(counts){
+    var order = [['DRAFT','#5B6779'],['PENDING','#B8863B'],['MATCHED','#2A5CAA'],['VERIFIED','#2F7A4F'],['REJECTED','#A6402E']];
+    var max = Math.max.apply(null, order.map(function(o){ return counts[o[0]]||0; }).concat([1]));
+    var svg = document.getElementById('statusChart');
+    var x = 20, gap = 78, w = 46, out = '<line x1="10" y1="180" x2="450" y2="180" stroke="#DDE2E9"/>';
+    order.forEach(function(o, i){
+      var val = counts[o[0]] || 0;
+      var h = Math.round((val / max) * 130);
+      out += bar(x + i*gap, w, Math.max(h, val>0?4:0), 130, o[1], o[0], val);
+    });
+    svg.innerHTML = out;
+  }
+
+  function render(){
+    var k = EFS.computeKPIs();
+    document.getElementById('kSurvey').textContent = k.surveyProgress + '%';
+    document.getElementById('pSurvey').style.width = k.surveyProgress + '%';
+    document.getElementById('kMatch').textContent = k.matchingRate + '%';
+    document.getElementById('pMatch').style.width = k.matchingRate + '%';
+    document.getElementById('kVerified').textContent = k.verifiedRecords;
+    document.getElementById('kTotal').textContent = k.totalRecords;
+    document.getElementById('kPending').textContent = k.pendingReview;
+    document.getElementById('kDupes').textContent = k.duplicateItems;
+    document.getElementById('kMixed').textContent = k.mixedLocations;
+    document.getElementById('kBatch').textContent = k.batch ? k.batch.status : 'Not started';
+
+    document.getElementById('readinessScore').textContent = k.migrationReadiness + '%';
+    var lbl = k.migrationReadiness >= 85 ? 'Certified — ready for Migration Batch' : k.migrationReadiness >= 60 ? 'In progress — resolve pending items' : 'Not ready — survey coverage too low';
+    document.getElementById('readinessLabel').textContent = lbl;
+
+    var s = EFS.getSurveys();
+    var counts = {};
+    s.forEach(function(r){ counts[r.status] = (counts[r.status]||0) + 1; });
+    renderChart(counts);
+
+    renderSearch('');
+  }
+
+  function renderSearch(q){
+    var s = EFS.getSurveys();
+    q = (q||'').toLowerCase();
+    var rows = q ? s.filter(function(r){
+      return (r.id+' '+r.location+' '+(r.sku||'')+' '+r.raw).toLowerCase().indexOf(q) !== -1;
+    }) : s.slice(-6).reverse();
+    document.getElementById('searchRows').innerHTML = rows.slice(0,8).map(function(r){
+      var badgeClass = r.status==='VERIFIED' ? 'badge-good' : r.status==='MATCHED' ? 'badge-blue' : r.status==='REJECTED' ? 'badge-bad' : 'badge-warn';
+      return '<tr><td class="mono">'+r.id+'</td><td class="mono">'+r.location+'</td><td class="mono">'+(r.sku||'—')+'</td><td><span class="badge '+badgeClass+'">'+r.status+'</span></td></tr>';
+    }).join('') || '<tr><td colspan="4" style="color:var(--slate-60);">No matches.</td></tr>';
+  }
+
+  document.getElementById('globalSearch').addEventListener('input', function(e){ renderSearch(e.target.value); });
+  document.getElementById('btnReset').addEventListener('click', function(){
+    if(confirm('Reset all demo data back to the seeded starting state?')){ EFS.resetDemo(); render(); }
+  });
+
+  render();
+})();
+</script>
+
+</body>
+</html>

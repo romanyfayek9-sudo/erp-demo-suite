@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Architecture — ERP Foundation Suite</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/responsive.css">
+
+</head>
+<body>
+<nav class="site-nav">
+  <div class="wrap">
+    <a href="../index.html" class="brand">
+      <svg class="mark" viewBox="0 0 26 26" fill="none"><rect x="1" y="1" width="24" height="24" rx="6" stroke="#B8863B" stroke-width="1.6"/><path d="M7 13.5L11 17.5L19 8.5" stroke="#B8863B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>ERP Foundation Suite<small>PRE-IMPLEMENTATION PLATFORM</small></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="../index.html" data-nav="index.html">Home</a></li>
+      <li><a href="why.html" data-nav="why.html">Why Projects Fail</a></li>
+      <li><a href="methodology.html" data-nav="methodology.html">Methodology</a></li>
+      <li><a href="platform.html" data-nav="platform.html">Platform</a></li>
+      <li><a href="architecture.html" data-nav="architecture.html">Architecture</a></li>
+      <li><a href="survey.html" data-nav="survey.html">Demo</a></li>
+      <li><a href="contact.html" class="nav-cta" data-nav="contact.html">Request Demo</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="wrap">
+    <div class="breadcrumb"><a href="../index.html">Home</a> / Architecture</div>
+    <div class="eyebrow">ARCHITECTURE</div>
+    <h1>One certification layer. Any ERP behind it.</h1>
+    <p>EFS sits entirely outside your ERP's transaction engine. It never writes business logic into SAP, Oracle, Dynamics, or any target system — it only ever hands off a certified package.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="two-col">
+      <div class="reveal">
+        <div class="flow-vert" style="color:var(--slate);">
+          <div class="flow-node" style="border-color:var(--line); color:var(--slate); background:var(--paper-2);">Physical Warehouse</div>
+          <div class="flow-arrow" style="color:var(--gold);">↓</div>
+          <div class="flow-node" style="border-color:var(--line); color:var(--slate); background:var(--paper-2);">ERP Foundation Suite</div>
+          <div class="flow-arrow" style="color:var(--gold);">↓</div>
+          <div class="flow-node" style="border-color:var(--gold); color:var(--gold);">Certified Migration Package</div>
+          <div class="flow-arrow" style="color:var(--gold);">↓</div>
+          <div class="flow-node" style="border-color:var(--line); color:var(--slate); background:var(--paper-2);">ERP Connectors</div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="eyebrow">DESIGN PRINCIPLE</div>
+        <h2 style="margin:14px 0 16px; font-size:26px;">The Migration Package is the only interface.</h2>
+        <p style="color:var(--slate-60); margin-bottom:16px;">Every stage inside EFS — survey, matching, review, costing — exists to produce one thing: a certified, immutable package that any Connector can consume. The ERP never sees the mess; it only ever sees the certified result.</p>
+        <ul style="display:flex; flex-direction:column; gap:10px;">
+          <li style="font-size:14.5px;"><strong>Immutable snapshots</strong> — a Migration Batch is written once and never re-read from live data.</li>
+          <li style="font-size:14.5px;"><strong>Full audit trail</strong> — every record traces back to a physical survey line.</li>
+          <li style="font-size:14.5px;"><strong>Connector isolation</strong> — the Mapping Engine absorbs schema differences, not your core data.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">GO-LIVE CERTIFICATION</div>
+      <h2>What "certified" actually means.</h2>
+      <p>Certification isn't a label — it's a scorecard that has to clear a threshold before Finance can approve Opening Balance posting.</p>
+    </div>
+    <div class="grid grid-4">
+      <div class="card reveal"><div class="icon-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="17" rx="2"/><rect x="9" y="2" width="6" height="3" rx="1"/><polyline points="9,12 11,14 15,9"/></svg></div><h3>Survey Coverage</h3><p>Every warehouse location has a recorded physical count.</p></div>
+      <div class="card reveal"><div class="icon-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg></div><h3>Match Quality</h3><p>Matching rate and average confidence clear the certification threshold.</p></div>
+      <div class="card reveal"><div class="icon-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12A7.5 7.5 0 0 1 18 7.3"/><path d="M19.5 12A7.5 7.5 0 0 1 6 16.7"/><path d="M18.5 3.3V7.8H14"/><path d="M5.5 20.7V16.2H10"/></svg></div><h3>Reconciliation</h3><p>No unresolved duplicates or location conflicts remain open.</p></div>
+      <div class="card reveal"><div class="icon-tile icon-tile-gold"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3L21 7L9 19L4 20L5 15L17 3Z"/><line x1="4" y1="22" x2="21" y2="22"/></svg></div><h3>Financial Sign-off</h3><p>Finance reviews the frozen batch and approves the posting.</p></div>
+    </div>
+    <div style="margin-top:28px;"><a href="dashboard.html" class="btn btn-outline btn-sm">See the Foundation Readiness Score →</a></div>
+  </div>
+</section>
+
+<section class="section-dark">
+  <div class="wrap" style="text-align:center;">
+    <h2 style="font-size:clamp(24px,3vw,34px);">Works with any ERP connector.</h2>
+    <div class="tag-strip reveal" style="justify-content:center; margin-top:22px;">
+      <span class="pill" style="background:transparent; border-color:var(--line-dark); color:var(--paper);">SAP</span>
+      <span class="pill" style="background:transparent; border-color:var(--line-dark); color:var(--paper);">Oracle ERP</span>
+      <span class="pill" style="background:transparent; border-color:var(--line-dark); color:var(--paper);">Microsoft Dynamics</span>
+      <span class="pill" style="background:transparent; border-color:var(--line-dark); color:var(--paper);">Odoo</span>
+      <span class="pill" style="background:transparent; border-color:var(--line-dark); color:var(--paper);">ERPNext</span>
+      <span class="pill" style="background:transparent; border-color:var(--line-dark); color:var(--paper);">InvoFlow Enterprise</span>
+      <span class="pill" style="background:transparent; border-color:var(--line-dark); color:var(--paper);">Custom ERP Systems</span>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-bottom">
+      <span>&copy; 2026 ERP Foundation Suite. Prototype v1.0 &mdash; demo environment.</span>
+      <span>Build Trust Before Go-Live.</span>
+    </div>
+  </div>
+</footer>
+<script src="../js/app.js"></script>
+<script src="../js/demo.js"></script>
+
+</body>
+</html>

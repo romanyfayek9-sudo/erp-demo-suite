@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Integration Hub — ERP Foundation Suite</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/responsive.css">
+
+</head>
+<body>
+<nav class="site-nav">
+  <div class="wrap">
+    <a href="../index.html" class="brand">
+      <svg class="mark" viewBox="0 0 26 26" fill="none"><rect x="1" y="1" width="24" height="24" rx="6" stroke="#B8863B" stroke-width="1.6"/><path d="M7 13.5L11 17.5L19 8.5" stroke="#B8863B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>ERP Foundation Suite<small>PRE-IMPLEMENTATION PLATFORM</small></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="../index.html" data-nav="index.html">Home</a></li>
+      <li><a href="why.html" data-nav="why.html">Why Projects Fail</a></li>
+      <li><a href="methodology.html" data-nav="methodology.html">Methodology</a></li>
+      <li><a href="platform.html" data-nav="platform.html">Platform</a></li>
+      <li><a href="architecture.html" data-nav="architecture.html">Architecture</a></li>
+      <li><a href="survey.html" data-nav="survey.html">Demo</a></li>
+      <li><a href="contact.html" class="nav-cta" data-nav="contact.html">Request Demo</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div style="background:var(--ink-2); border-bottom:1px solid var(--line-dark);"><div class="wrap" style="display:flex; gap:0; overflow-x:auto;"><a href="platform.html" style="padding:14px 18px; font-family:var(--f-mono); font-size:12.5px; color:var(--gold-light); white-space:nowrap; border-right:1px solid var(--line-dark);">&larr; Platform</a><a href="validation.html" style="padding:14px 18px; font-family:var(--f-mono); font-size:12.5px; color:rgba(247,248,250,0.6); border-bottom:2px solid transparent; white-space:nowrap;">Validation Center</a><a href="import.html" style="padding:14px 18px; font-family:var(--f-mono); font-size:12.5px; color:rgba(247,248,250,0.6); border-bottom:2px solid transparent; white-space:nowrap;">Import Center</a><a href="export.html" style="padding:14px 18px; font-family:var(--f-mono); font-size:12.5px; color:rgba(247,248,250,0.6); border-bottom:2px solid transparent; white-space:nowrap;">Export Center</a><a href="mapping.html" style="padding:14px 18px; font-family:var(--f-mono); font-size:12.5px; color:rgba(247,248,250,0.6); border-bottom:2px solid transparent; white-space:nowrap;">Mapping Engine</a><a href="connectors.html" style="padding:14px 18px; font-family:var(--f-mono); font-size:12.5px; color:rgba(247,248,250,0.6); border-bottom:2px solid transparent; white-space:nowrap;">Connector Marketplace</a><a href="api-keys.html" style="padding:14px 18px; font-family:var(--f-mono); font-size:12.5px; color:var(--gold-light); border-bottom:2px solid var(--gold); white-space:nowrap;">Integration Hub</a><a href="settings.html" style="padding:14px 18px; font-family:var(--f-mono); font-size:12.5px; color:rgba(247,248,250,0.6); border-bottom:2px solid transparent; white-space:nowrap;">Settings</a><a href="analytics.html" style="padding:14px 18px; font-family:var(--f-mono); font-size:12.5px; color:rgba(247,248,250,0.6); border-bottom:2px solid transparent; white-space:nowrap;">Analytics</a></div></div>
+<section class="page-hero" style="padding:44px 0 30px;">
+  <div class="wrap">
+    <div class="breadcrumb"><a href="../index.html">Home</a> / Platform / Integration Hub</div>
+    <div class="eyebrow">CONNECTIVITY &middot; 10</div>
+    <h1 style="font-size:clamp(26px,3.4vw,36px);">Integration Hub — API Keys</h1>
+    <p>Issue, scope, and revoke credentials for every connected system and integrator. Keys are generated client-side for this demo &mdash; nothing leaves your browser.</p>
+  </div>
+</section>
+
+<section style="padding-top:10px;">
+  <div class="wrap">
+    <div class="card" style="display:flex; gap:14px; align-items:flex-end; flex-wrap:wrap; margin-bottom:24px;">
+      <div class="field" style="margin-bottom:0;"><label>Scope</label>
+        <select id="scopeSel"><option>Read-only</option><option>Read-write</option><option>Admin</option></select>
+      </div>
+      <button class="btn btn-primary" id="btnGen">Generate New Key →</button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Key</th><th>Scope</th><th>Created</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody id="keyRows"></tbody>
+      </table>
+    </div>
+    <p id="empty" style="display:none; text-align:center; color:var(--slate-60); padding:40px 0;">No API keys yet. Generate one above.</p>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-bottom">
+      <span>&copy; 2026 ERP Foundation Suite. Prototype v1.0 &mdash; demo environment.</span>
+      <span>Build Trust Before Go-Live.</span>
+    </div>
+  </div>
+</footer>
+<script src="../js/app.js"></script>
+<script src="../js/demo.js"></script>
+
+<script>
+(function(){
+  function mask(v){ return v.slice(0,12) + '••••••••••••••••••' + v.slice(-4); }
+
+  function render(){
+    var keys = EFS.getApiKeys();
+    document.getElementById('empty').style.display = keys.length ? 'none' : 'block';
+    document.getElementById('keyRows').innerHTML = keys.map(function(k){
+      var statusBadge = k.revoked ? '<span class="badge badge-bad">Revoked</span>' : '<span class="badge badge-good">Active</span>';
+      var action = k.revoked ? '&mdash;' :
+        '<button class="btn btn-outline btn-sm act-copy" data-id="'+k.id+'">Copy</button> ' +
+        '<button class="btn btn-outline btn-sm act-revoke" data-id="'+k.id+'">Revoke</button>';
+      return '<tr><td class="mono" title="'+k.value+'">'+mask(k.value)+'</td><td><span class="badge badge-blue">'+k.scope+'</span></td>' +
+        '<td class="mono">'+k.created+'</td><td>'+statusBadge+'</td><td>'+action+'</td></tr>';
+    }).join('');
+
+    document.querySelectorAll('.act-copy').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var keys = EFS.getApiKeys();
+        var k = keys.find(function(x){ return x.id === btn.dataset.id; });
+        if(k && navigator.clipboard){ navigator.clipboard.writeText(k.value); btn.textContent = 'Copied ✓'; setTimeout(function(){ btn.textContent='Copy'; }, 1500); }
+      });
+    });
+    document.querySelectorAll('.act-revoke').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var keys = EFS.getApiKeys().map(function(k){ if(k.id===btn.dataset.id) k.revoked = true; return k; });
+        EFS.saveApiKeys(keys);
+        render();
+      });
+    });
+  }
+
+  document.getElementById('btnGen').addEventListener('click', function(){
+    var scope = document.getElementById('scopeSel').value;
+    var keys = EFS.getApiKeys();
+    keys.unshift(EFS.genApiKey(scope));
+    EFS.saveApiKeys(keys);
+    render();
+  });
+
+  render();
+})();
+</script>
+
+</body>
+</html>

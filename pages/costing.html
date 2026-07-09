@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cost Assignment Demo — ERP Foundation Suite</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/responsive.css">
+
+</head>
+<body>
+<nav class="site-nav">
+  <div class="wrap">
+    <a href="../index.html" class="brand">
+      <svg class="mark" viewBox="0 0 26 26" fill="none"><rect x="1" y="1" width="24" height="24" rx="6" stroke="#B8863B" stroke-width="1.6"/><path d="M7 13.5L11 17.5L19 8.5" stroke="#B8863B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>ERP Foundation Suite<small>PRE-IMPLEMENTATION PLATFORM</small></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="../index.html" data-nav="index.html">Home</a></li>
+      <li><a href="why.html" data-nav="why.html">Why Projects Fail</a></li>
+      <li><a href="methodology.html" data-nav="methodology.html">Methodology</a></li>
+      <li><a href="platform.html" data-nav="platform.html">Platform</a></li>
+      <li><a href="architecture.html" data-nav="architecture.html">Architecture</a></li>
+      <li><a href="survey.html" data-nav="survey.html">Demo</a></li>
+      <li><a href="contact.html" class="nav-cta" data-nav="contact.html">Request Demo</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div style="background:var(--ink-2); border-bottom:1px solid var(--line-dark);"><div class="wrap" style="display:flex; gap:0; overflow-x:auto;"><a href="survey.html" style="padding:14px 18px; font-family:var(--f-mono); font-size:12.5px; color:rgba(247,248,250,0.6); border-bottom:2px solid transparent; white-space:nowrap;">01 &middot; Survey &amp; AI Matching</a><a href="supervisor.html" style="padding:14px 18px; font-family:var(--f-mono); font-size:12.5px; color:rgba(247,248,250,0.6); border-bottom:2px solid transparent; white-space:nowrap;">02 &middot; Supervisor Review</a><a href="dashboard.html" style="padding:14px 18px; font-family:var(--f-mono); font-size:12.5px; color:rgba(247,248,250,0.6); border-bottom:2px solid transparent; white-space:nowrap;">03 &middot; Executive Dashboard</a><a href="costing.html" style="padding:14px 18px; font-family:var(--f-mono); font-size:12.5px; color:var(--gold-light); border-bottom:2px solid var(--gold); white-space:nowrap;">04 &middot; Cost Assignment</a><a href="migration.html" style="padding:14px 18px; font-family:var(--f-mono); font-size:12.5px; color:rgba(247,248,250,0.6); border-bottom:2px solid transparent; white-space:nowrap;">05 &middot; Migration Batch</a></div></div>
+<section class="page-hero" style="padding:44px 0 30px;">
+  <div class="wrap">
+    <div class="breadcrumb"><a href="../index.html">Home</a> / Demo / Cost Assignment</div>
+    <div class="eyebrow">STAGE 07</div>
+    <h1 style="font-size:clamp(26px,3.4vw,36px);">Apply a defensible valuation policy.</h1>
+    <p>Every verified line needs a unit cost before it can enter the Migration Batch. Switch policies and watch the inventory value recompute live.</p>
+  </div>
+</section>
+
+<section style="padding-top:10px;">
+  <div class="wrap">
+    <div class="card" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; margin-bottom:24px;">
+      <div class="field" style="margin-bottom:0; min-width:260px;">
+        <label>Costing Policy (applies to all lines)</label>
+        <select id="policySel">
+          <option>Opening Cost</option>
+          <option>Last Purchase</option>
+          <option>Weighted Average</option>
+          <option>Manual Cost</option>
+        </select>
+      </div>
+      <div style="text-align:right;">
+        <div class="kpi-label">Total Inventory Value</div>
+        <div class="kpi-value" id="totalValue" style="font-size:30px;">$0.00</div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>ID</th><th>Location</th><th>SKU</th><th>Qty</th><th>Unit Cost</th><th>Line Value</th></tr></thead>
+        <tbody id="costRows"></tbody>
+      </table>
+    </div>
+    <p id="emptyCost" style="display:none; text-align:center; color:var(--slate-60); padding:40px 0;">No verified or matched records yet. Approve records in Supervisor Review first.</p>
+
+    <div style="margin-top:26px; text-align:right;">
+      <a href="migration.html" class="btn btn-primary btn-sm">Continue to Migration Batch →</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-bottom">
+      <span>&copy; 2026 ERP Foundation Suite. Prototype v1.0 &mdash; demo environment.</span>
+      <span>Build Trust Before Go-Live.</span>
+    </div>
+  </div>
+</footer>
+<script src="../js/app.js"></script>
+<script src="../js/demo.js"></script>
+
+<script>
+(function(){
+  var manual = {};
+
+  function eligible(){
+    return EFS.getSurveys().filter(function(r){ return r.status==='VERIFIED' || r.status==='MATCHED'; });
+  }
+
+  function render(){
+    var policy = document.getElementById('policySel').value;
+    var rows = eligible();
+    document.getElementById('emptyCost').style.display = rows.length ? 'none' : 'block';
+    var total = 0;
+    document.getElementById('costRows').innerHTML = rows.map(function(r){
+      var cost = EFS.costForItem(r, policy, manual);
+      var lineVal = cost * (r.qty||0);
+      total += lineVal;
+      var manualInput = policy === 'Manual Cost'
+        ? '<input type="number" step="0.01" data-id="'+r.id+'" class="manual-cost" value="'+cost.toFixed(2)+'" style="width:90px; padding:6px 8px; font-family:var(--f-mono);">'
+        : '$'+cost.toFixed(2);
+      return '<tr><td class="mono">'+r.id+'</td><td class="mono">'+r.location+'</td><td class="mono">'+(r.sku||'—')+'</td>' +
+        '<td class="mono">'+r.qty+' '+r.unit+'</td><td class="mono">'+manualInput+'</td><td class="mono">$'+lineVal.toFixed(2)+'</td></tr>';
+    }).join('');
+    document.getElementById('totalValue').textContent = '$' + total.toLocaleString(undefined,{minimumFractionDigits:2, maximumFractionDigits:2});
+
+    document.querySelectorAll('.manual-cost').forEach(function(inp){
+      inp.addEventListener('change', function(){
+        manual[inp.dataset.id] = parseFloat(inp.value) || 0;
+        render();
+      });
+    });
+  }
+
+  document.getElementById('policySel').addEventListener('change', render);
+  render();
+})();
+</script>
+
+</body>
+</html>

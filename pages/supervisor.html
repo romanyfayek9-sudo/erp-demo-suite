@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Supervisor Review Demo — ERP Foundation Suite</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/responsive.css">
+
+</head>
+<body>
+<nav class="site-nav">
+  <div class="wrap">
+    <a href="../index.html" class="brand">
+      <svg class="mark" viewBox="0 0 26 26" fill="none"><rect x="1" y="1" width="24" height="24" rx="6" stroke="#B8863B" stroke-width="1.6"/><path d="M7 13.5L11 17.5L19 8.5" stroke="#B8863B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>ERP Foundation Suite<small>PRE-IMPLEMENTATION PLATFORM</small></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="../index.html" data-nav="index.html">Home</a></li>
+      <li><a href="why.html" data-nav="why.html">Why Projects Fail</a></li>
+      <li><a href="methodology.html" data-nav="methodology.html">Methodology</a></li>
+      <li><a href="platform.html" data-nav="platform.html">Platform</a></li>
+      <li><a href="architecture.html" data-nav="architecture.html">Architecture</a></li>
+      <li><a href="survey.html" data-nav="survey.html">Demo</a></li>
+      <li><a href="contact.html" class="nav-cta" data-nav="contact.html">Request Demo</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div style="background:var(--ink-2); border-bottom:1px solid var(--line-dark);"><div class="wrap" style="display:flex; gap:0; overflow-x:auto;"><a href="survey.html" style="padding:14px 18px; font-family:var(--f-mono); font-size:12.5px; color:rgba(247,248,250,0.6); border-bottom:2px solid transparent; white-space:nowrap;">01 &middot; Survey &amp; AI Matching</a><a href="supervisor.html" style="padding:14px 18px; font-family:var(--f-mono); font-size:12.5px; color:var(--gold-light); border-bottom:2px solid var(--gold); white-space:nowrap;">02 &middot; Supervisor Review</a><a href="dashboard.html" style="padding:14px 18px; font-family:var(--f-mono); font-size:12.5px; color:rgba(247,248,250,0.6); border-bottom:2px solid transparent; white-space:nowrap;">03 &middot; Executive Dashboard</a><a href="costing.html" style="padding:14px 18px; font-family:var(--f-mono); font-size:12.5px; color:rgba(247,248,250,0.6); border-bottom:2px solid transparent; white-space:nowrap;">04 &middot; Cost Assignment</a><a href="migration.html" style="padding:14px 18px; font-family:var(--f-mono); font-size:12.5px; color:rgba(247,248,250,0.6); border-bottom:2px solid transparent; white-space:nowrap;">05 &middot; Migration Batch</a></div></div>
+<section class="page-hero" style="padding:44px 0 36px;">
+  <div class="wrap">
+    <div class="breadcrumb"><a href="../index.html">Home</a> / Demo / Supervisor Review</div>
+    <div class="eyebrow">STAGE 05</div>
+    <h1 style="font-size:clamp(26px,3.4vw,36px);">Every AI suggestion gets a human decision.</h1>
+    <p>Nothing reaches the Migration Batch without supervisor sign-off. Approve, reject, correct the SKU, or create a new one on the spot.</p>
+  </div>
+</section>
+
+<section style="padding:40px 0;">
+  <div class="wrap">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>ID</th><th>Location</th><th>Raw Description</th><th>Suggested SKU</th><th>Conf.</th><th>Status</th><th style="min-width:280px;">Action</th></tr></thead>
+        <tbody id="queueRows"></tbody>
+      </table>
+    </div>
+    <p id="emptyQueue" style="display:none; text-align:center; color:var(--slate-60); padding:40px 0;">Queue is clear — nothing pending review. Go survey a location first.</p>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-bottom">
+      <span>&copy; 2026 ERP Foundation Suite. Prototype v1.0 &mdash; demo environment.</span>
+      <span>Build Trust Before Go-Live.</span>
+    </div>
+  </div>
+</footer>
+<script src="../js/app.js"></script>
+<script src="../js/demo.js"></script>
+
+<script>
+(function(){
+  var CATALOG = EFS.SKU_CATALOG;
+
+  function render(){
+    var s = EFS.getSurveys();
+    var pending = s.filter(function(r){ return r.status==='MATCHED' || r.status==='PENDING'; });
+    var body = document.getElementById('queueRows');
+    document.getElementById('emptyQueue').style.display = pending.length ? 'none' : 'block';
+    body.innerHTML = pending.map(function(r){
+      var opts = CATALOG.map(function(c){ return '<option value="'+c.sku+'"'+(c.sku===r.sku?' selected':'')+'>'+c.sku+'</option>'; }).join('');
+      return '<tr data-id="'+r.id+'">' +
+        '<td class="mono">'+r.id+'</td><td class="mono">'+r.location+'</td><td>'+r.raw+'</td>' +
+        '<td class="mono">'+(r.sku||'—')+'</td><td class="mono">'+r.confidence+'%</td>' +
+        '<td><span class="badge '+(r.status==='MATCHED'?'badge-blue':'badge-warn')+'">'+r.status+'</span></td>' +
+        '<td>' +
+          '<div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">' +
+            '<button class="btn btn-primary btn-sm act-approve">Approve</button>' +
+            '<button class="btn btn-outline btn-sm act-reject">Reject</button>' +
+            '<select class="act-correct" style="width:auto; padding:7px 8px; font-size:12.5px;">'+opts+'</select>' +
+            '<button class="btn btn-outline btn-sm act-correct-btn">Correct</button>' +
+          '</div>' +
+        '</td>' +
+      '</tr>';
+    }).join('');
+
+    body.querySelectorAll('.act-approve').forEach(function(btn){
+      btn.addEventListener('click', function(){ updateStatus(btn.closest('tr').dataset.id, 'VERIFIED'); });
+    });
+    body.querySelectorAll('.act-reject').forEach(function(btn){
+      btn.addEventListener('click', function(){ updateStatus(btn.closest('tr').dataset.id, 'REJECTED'); });
+    });
+    body.querySelectorAll('.act-correct-btn').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var tr = btn.closest('tr');
+        var sku = tr.querySelector('.act-correct').value;
+        updateStatus(tr.dataset.id, 'VERIFIED', sku, 100);
+      });
+    });
+  }
+
+  function updateStatus(id, status, sku, confidence){
+    var s = EFS.getSurveys();
+    s = s.map(function(r){
+      if(r.id === id){
+        r.status = status;
+        if(sku) r.sku = sku;
+        if(confidence) r.confidence = confidence;
+      }
+      return r;
+    });
+    EFS.setSurveys(s);
+    render();
+  }
+
+  render();
+})();
+</script>
+
+</body>
+</html>

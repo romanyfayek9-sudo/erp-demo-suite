@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Survey &amp; AI Matching Demo — ERP Foundation Suite</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/responsive.css">
+
+</head>
+<body>
+<nav class="site-nav">
+  <div class="wrap">
+    <a href="../index.html" class="brand">
+      <svg class="mark" viewBox="0 0 26 26" fill="none"><rect x="1" y="1" width="24" height="24" rx="6" stroke="#B8863B" stroke-width="1.6"/><path d="M7 13.5L11 17.5L19 8.5" stroke="#B8863B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>ERP Foundation Suite<small>PRE-IMPLEMENTATION PLATFORM</small></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="../index.html" data-nav="index.html">Home</a></li>
+      <li><a href="why.html" data-nav="why.html">Why Projects Fail</a></li>
+      <li><a href="methodology.html" data-nav="methodology.html">Methodology</a></li>
+      <li><a href="platform.html" data-nav="platform.html">Platform</a></li>
+      <li><a href="architecture.html" data-nav="architecture.html">Architecture</a></li>
+      <li><a href="survey.html" data-nav="survey.html">Demo</a></li>
+      <li><a href="contact.html" class="nav-cta" data-nav="contact.html">Request Demo</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div style="background:var(--ink-2); border-bottom:1px solid var(--line-dark);">
+  <div class="wrap" style="display:flex; gap:0; overflow-x:auto;">
+    <a href="survey.html" style="padding:14px 18px; font-family:var(--f-mono); font-size:12.5px; color:var(--gold-light); border-bottom:2px solid var(--gold); white-space:nowrap;">01 · Survey &amp; AI Matching</a>
+    <a href="supervisor.html" style="padding:14px 18px; font-family:var(--f-mono); font-size:12.5px; color:rgba(247,248,250,0.6); border-bottom:2px solid transparent; white-space:nowrap;">02 · Supervisor Review</a>
+    <a href="dashboard.html" style="padding:14px 18px; font-family:var(--f-mono); font-size:12.5px; color:rgba(247,248,250,0.6); border-bottom:2px solid transparent; white-space:nowrap;">03 · Executive Dashboard</a>
+    <a href="costing.html" style="padding:14px 18px; font-family:var(--f-mono); font-size:12.5px; color:rgba(247,248,250,0.6); border-bottom:2px solid transparent; white-space:nowrap;">04 · Cost Assignment</a>
+    <a href="migration.html" style="padding:14px 18px; font-family:var(--f-mono); font-size:12.5px; color:rgba(247,248,250,0.6); border-bottom:2px solid transparent; white-space:nowrap;">05 · Migration Batch</a>
+  </div>
+</div>
+
+<section class="page-hero" style="padding:44px 0 36px;">
+  <div class="wrap">
+    <div class="breadcrumb"><a href="../index.html">Home</a> / Demo / Survey &amp; AI Matching</div>
+    <div class="eyebrow">STAGE 03&ndash;04</div>
+    <h1 style="font-size:clamp(26px,3.4vw,36px);">Survey a location. Watch the AI match it.</h1>
+    <p>Pick a warehouse location, record what's physically there, and the matching engine will suggest a certified SKU with a confidence score &mdash; live, from a real keyword-scoring model, not a scripted demo.</p>
+  </div>
+</section>
+
+<section style="padding:48px 0;">
+  <div class="wrap">
+    <div class="grid grid-2" style="align-items:start; gap:28px;">
+
+      <div class="card">
+        <h3 style="margin-bottom:4px;">1. Locate</h3>
+        <p style="margin-bottom:18px;">Choose a zone, rack, level, and position.</p>
+        <div class="grid grid-2" style="gap:14px;">
+          <div class="field" style="margin-bottom:0;"><label>Zone</label>
+            <select id="selZone"></select>
+          </div>
+          <div class="field" style="margin-bottom:0;"><label>Rack</label>
+            <select id="selRack"></select>
+          </div>
+          <div class="field" style="margin-bottom:0;"><label>Level</label>
+            <select id="selLevel"></select>
+          </div>
+          <div class="field" style="margin-bottom:0;"><label>Position</label>
+            <select id="selPos"></select>
+          </div>
+        </div>
+        <div class="field" style="margin-top:16px;">
+          <label>Location Code</label>
+          <input type="text" id="locCode" readonly style="font-family:var(--f-mono); background:var(--paper);">
+        </div>
+
+        <div class="divider" style="margin:22px 0;"></div>
+
+        <h3 style="margin-bottom:4px;">2. Survey</h3>
+        <p style="margin-bottom:18px;">Record the raw physical description, exactly as the operator sees it.</p>
+        <div class="field">
+          <label>Raw Description</label>
+          <input type="text" id="rawDesc" value="M12 Galvanized Bolt" placeholder="e.g. M12 Galvanized Bolt">
+          <div class="hint">Try: "hex nut m10 zinc", "washer flat m12 stainless", "unlabeled anchor bolts m10"</div>
+        </div>
+        <div class="grid grid-2" style="gap:14px;">
+          <div class="field"><label>Quantity</label><input type="number" id="qty" value="480" min="0"></div>
+          <div class="field"><label>Unit</label>
+            <select id="unit"><option>PCS</option><option>BOX</option><option>KG</option></select>
+          </div>
+        </div>
+        <button class="btn btn-primary" id="btnSave" style="width:100%; justify-content:center;">Save Survey &amp; Run AI Match →</button>
+      </div>
+
+      <div>
+        <div class="card" id="matchCard" style="display:none;">
+          <div class="doc-head" style="font-family:var(--f-mono); font-size:11px; color:var(--slate-60); display:flex; justify-content:space-between; border-bottom:1px dashed var(--line); padding-bottom:10px; margin-bottom:14px; text-transform:uppercase;">
+            <span>AI Matching Engine</span><span id="matchConfBadge"></span>
+          </div>
+          <p style="font-family:var(--f-mono); font-size:12.5px; color:var(--slate-60); margin-bottom:8px;">Input</p>
+          <p id="matchInput" style="font-family:var(--f-mono); font-size:14px; margin-bottom:16px;"></p>
+          <p style="font-family:var(--f-mono); font-size:12.5px; color:var(--slate-60); margin-bottom:8px;">Suggested SKU</p>
+          <p id="matchSku" style="font-family:var(--f-mono); font-size:15px; font-weight:600; margin-bottom:6px;"></p>
+          <div class="progress-bar" style="margin-bottom:20px;"><span id="matchBar" style="width:0%;"></span></div>
+          <div style="display:flex; gap:10px;">
+            <button class="btn btn-primary btn-sm" id="btnAccept">Accept Suggestion</button>
+            <button class="btn btn-outline btn-sm" id="btnReject">Send to Supervisor</button>
+          </div>
+        </div>
+        <div class="card" id="emptyCard" style="text-align:center; color:var(--slate-60);">
+          <p>Save a survey to see the AI match result here.</p>
+        </div>
+
+        <div style="margin-top:22px;">
+          <h4 style="font-family:var(--f-mono); font-size:12px; text-transform:uppercase; letter-spacing:0.06em; color:var(--slate-60); margin-bottom:12px;">Recent Survey Records</h4>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ID</th><th>Location</th><th>Raw Description</th><th>Status</th><th>Conf.</th></tr></thead>
+              <tbody id="surveyRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-bottom">
+      <span>&copy; 2026 ERP Foundation Suite. Prototype v1.0 &mdash; demo environment.</span>
+      <span>Build Trust Before Go-Live.</span>
+    </div>
+  </div>
+</footer>
+<script src="../js/app.js"></script>
+<script src="../js/demo.js"></script>
+
+<script>
+(function(){
+  var Z = EFS.ZONES;
+  var selZone=document.getElementById('selZone'), selRack=document.getElementById('selRack'),
+      selLevel=document.getElementById('selLevel'), selPos=document.getElementById('selPos'),
+      locCode=document.getElementById('locCode');
+
+  Z.forEach(function(z){ var o=document.createElement('option'); o.value=z.id; o.textContent=z.name; selZone.appendChild(o); });
+
+  function fillRacks(){
+    selRack.innerHTML='';
+    var z = Z.find(function(z){return z.id===selZone.value;});
+    for(var i=1;i<=z.racks;i++){ var o=document.createElement('option'); o.value=i; o.textContent='Rack '+String(i).padStart(2,'0'); selRack.appendChild(o); }
+  }
+  function fillLevels(){
+    selLevel.innerHTML='';
+    for(var i=1;i<=EFS.LEVELS_PER_RACK;i++){ var o=document.createElement('option'); o.value=i; o.textContent='Level '+i; selLevel.appendChild(o); }
+  }
+  function fillPos(){
+    selPos.innerHTML='';
+    for(var i=1;i<=EFS.LOCATIONS_PER_LEVEL;i++){ var o=document.createElement('option'); o.value=i; o.textContent='Position '+i; selPos.appendChild(o); }
+  }
+  function updateCode(){
+    locCode.value = selZone.value + '-' + String(selRack.value).padStart(2,'0') + '-' + selLevel.value + '-' + selPos.value;
+  }
+  [selZone].forEach(function(el){ el.addEventListener('change', function(){ fillRacks(); fillLevels(); fillPos(); updateCode(); }); });
+  [selRack, selLevel, selPos].forEach(function(el){ el.addEventListener('change', updateCode); });
+
+  fillRacks(); fillLevels(); fillPos(); updateCode();
+
+  var currentDraft = null;
+
+  function renderTable(){
+    var rows = EFS.getSurveys().slice(-8).reverse();
+    var body = document.getElementById('surveyRows');
+    body.innerHTML = rows.map(function(r){
+      var badgeClass = r.status==='VERIFIED' ? 'badge-good' : r.status==='MATCHED' ? 'badge-blue' : r.status==='REJECTED' ? 'badge-bad' : 'badge-warn';
+      return '<tr><td class="mono">'+r.id+'</td><td class="mono">'+r.location+'</td><td>'+r.raw+'</td>' +
+        '<td><span class="badge '+badgeClass+'">'+r.status+'</span></td><td class="mono">'+(r.confidence||'-')+'%</td></tr>';
+    }).join('');
+  }
+  renderTable();
+
+  document.getElementById('btnSave').addEventListener('click', function(){
+    var raw = document.getElementById('rawDesc').value.trim();
+    var qty = parseInt(document.getElementById('qty').value,10) || 0;
+    var unit = document.getElementById('unit').value;
+    if(!raw){ alert('Enter a raw description first.'); return; }
+    var match = EFS.runMatch(raw);
+    var surveys = EFS.getSurveys();
+    var id = 'SV-' + (2000 + surveys.length);
+    currentDraft = { id:id, location: locCode.value, raw: raw, qty: qty, unit: unit, status: 'DRAFT', sku: match.sku, confidence: match.confidence, ts: new Date().toISOString().slice(0,16).replace('T',' ') };
+
+    document.getElementById('emptyCard').style.display='none';
+    var mc = document.getElementById('matchCard');
+    mc.style.display='block';
+    document.getElementById('matchInput').textContent = '"'+raw+'"';
+    document.getElementById('matchSku').textContent = match.sku ? ('→ ' + match.sku) : 'No confident match found';
+    document.getElementById('matchBar').style.width = match.confidence + '%';
+    var badge = document.getElementById('matchConfBadge');
+    badge.textContent = match.confidence + '% CONFIDENCE';
+    badge.style.color = match.confidence >= 80 ? '#2F7A4F' : match.confidence >= 60 ? '#B8863B' : '#A6402E';
+  });
+
+  document.getElementById('btnAccept').addEventListener('click', function(){
+    if(!currentDraft) return;
+    currentDraft.status = currentDraft.confidence >= 80 ? 'MATCHED' : 'PENDING';
+    var surveys = EFS.getSurveys(); surveys.push(currentDraft); EFS.setSurveys(surveys);
+    renderTable();
+    document.getElementById('matchCard').style.display='none';
+    document.getElementById('emptyCard').style.display='block';
+    currentDraft = null;
+  });
+  document.getElementById('btnReject').addEventListener('click', function(){
+    if(!currentDraft) return;
+    currentDraft.status = 'PENDING';
+    var surveys = EFS.getSurveys(); surveys.push(currentDraft); EFS.setSurveys(surveys);
+    renderTable();
+    document.getElementById('matchCard').style.display='none';
+    document.getElementById('emptyCard').style.display='block';
+    currentDraft = null;
+  });
+})();
+</script>
+
+</body>
+</html>

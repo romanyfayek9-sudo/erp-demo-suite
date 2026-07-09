@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Migration Batch Demo — ERP Foundation Suite</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/responsive.css">
+
+</head>
+<body>
+<nav class="site-nav">
+  <div class="wrap">
+    <a href="../index.html" class="brand">
+      <svg class="mark" viewBox="0 0 26 26" fill="none"><rect x="1" y="1" width="24" height="24" rx="6" stroke="#B8863B" stroke-width="1.6"/><path d="M7 13.5L11 17.5L19 8.5" stroke="#B8863B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>ERP Foundation Suite<small>PRE-IMPLEMENTATION PLATFORM</small></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="../index.html" data-nav="index.html">Home</a></li>
+      <li><a href="why.html" data-nav="why.html">Why Projects Fail</a></li>
+      <li><a href="methodology.html" data-nav="methodology.html">Methodology</a></li>
+      <li><a href="platform.html" data-nav="platform.html">Platform</a></li>
+      <li><a href="architecture.html" data-nav="architecture.html">Architecture</a></li>
+      <li><a href="survey.html" data-nav="survey.html">Demo</a></li>
+      <li><a href="contact.html" class="nav-cta" data-nav="contact.html">Request Demo</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div style="background:var(--ink-2); border-bottom:1px solid var(--line-dark);"><div class="wrap" style="display:flex; gap:0; overflow-x:auto;"><a href="survey.html" style="padding:14px 18px; font-family:var(--f-mono); font-size:12.5px; color:rgba(247,248,250,0.6); border-bottom:2px solid transparent; white-space:nowrap;">01 &middot; Survey &amp; AI Matching</a><a href="supervisor.html" style="padding:14px 18px; font-family:var(--f-mono); font-size:12.5px; color:rgba(247,248,250,0.6); border-bottom:2px solid transparent; white-space:nowrap;">02 &middot; Supervisor Review</a><a href="dashboard.html" style="padding:14px 18px; font-family:var(--f-mono); font-size:12.5px; color:rgba(247,248,250,0.6); border-bottom:2px solid transparent; white-space:nowrap;">03 &middot; Executive Dashboard</a><a href="costing.html" style="padding:14px 18px; font-family:var(--f-mono); font-size:12.5px; color:rgba(247,248,250,0.6); border-bottom:2px solid transparent; white-space:nowrap;">04 &middot; Cost Assignment</a><a href="migration.html" style="padding:14px 18px; font-family:var(--f-mono); font-size:12.5px; color:var(--gold-light); border-bottom:2px solid var(--gold); white-space:nowrap;">05 &middot; Migration Batch</a></div></div>
+<section class="page-hero" style="padding:44px 0 30px;">
+  <div class="wrap">
+    <div class="breadcrumb"><a href="../index.html">Home</a> / Demo / Migration Batch</div>
+    <div class="eyebrow">STAGE 08&ndash;09</div>
+    <h1 style="font-size:clamp(26px,3.4vw,36px);">Freeze it. Certify it. Post it.</h1>
+    <p>A Migration Batch is an immutable snapshot &mdash; written once, never re-read from live data &mdash; that carries every verified line through Finance approval to Opening Balance posting.</p>
+  </div>
+</section>
+
+<section style="padding-top:10px;">
+  <div class="wrap">
+
+    <div id="noBatch" class="card" style="text-align:center; padding:48px 24px;">
+      <p style="color:var(--slate-60); margin-bottom:20px;">No Migration Batch has been generated yet.</p>
+      <button class="btn btn-primary" id="btnGenerate">Generate Migration Batch Snapshot →</button>
+    </div>
+
+    <div id="batchView" style="display:none;">
+      <div class="card-dark card" style="margin-bottom:24px; display:flex; flex-wrap:wrap; gap:28px; align-items:center; justify-content:space-between;">
+        <div>
+          <div class="eyebrow">BATCH</div>
+          <div style="font-family:var(--f-mono); font-size:22px; font-weight:600; margin-top:8px;" id="batchNo"></div>
+        </div>
+        <div><div class="kpi-label" style="color:rgba(247,248,250,0.5);">Lines</div><div style="font-family:var(--f-display); font-size:26px;" id="batchLines"></div></div>
+        <div><div class="kpi-label" style="color:rgba(247,248,250,0.5);">Total Qty</div><div style="font-family:var(--f-display); font-size:26px;" id="batchQty"></div></div>
+        <div><div class="kpi-label" style="color:rgba(247,248,250,0.5);">Total Value</div><div style="font-family:var(--f-display); font-size:26px;" id="batchValue"></div></div>
+        <div><div class="kpi-label" style="color:rgba(247,248,250,0.5);">Status</div><div style="margin-top:8px;" id="batchStatus"></div></div>
+      </div>
+
+      <div class="grid" style="grid-template-columns: repeat(4,1fr); gap:0; margin-bottom:24px;" id="statusTrack"></div>
+
+      <div class="table-wrap" style="margin-bottom:24px;">
+        <table>
+          <thead><tr><th>ID</th><th>Location</th><th>SKU</th><th>Qty</th><th>Unit Cost</th><th>Line Value</th></tr></thead>
+          <tbody id="batchRows"></tbody>
+        </table>
+      </div>
+
+      <div style="text-align:right; display:flex; justify-content:flex-end; gap:10px;">
+        <button class="btn btn-outline btn-sm" id="btnRegenerate">Discard &amp; Regenerate</button>
+        <button class="btn btn-primary btn-sm" id="btnAdvance"></button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-bottom">
+      <span>&copy; 2026 ERP Foundation Suite. Prototype v1.0 &mdash; demo environment.</span>
+      <span>Build Trust Before Go-Live.</span>
+    </div>
+  </div>
+</footer>
+<script src="../js/app.js"></script>
+<script src="../js/demo.js"></script>
+
+<script>
+(function(){
+  var STAGES = ['Draft','Ready','Approved','Posted'];
+
+  function eligible(){
+    return EFS.getSurveys().filter(function(r){ return r.status==='VERIFIED' || r.status==='MATCHED'; });
+  }
+
+  function generate(){
+    var rows = eligible();
+    var lines = rows.map(function(r){
+      var cost = EFS.costForItem(r, 'Opening Cost', {});
+      return { id:r.id, location:r.location, sku:r.sku, qty:r.qty, unitCost:cost, lineValue:+(cost*r.qty).toFixed(2) };
+    });
+    var totalQty = lines.reduce(function(a,l){ return a+l.qty; }, 0);
+    var totalValue = lines.reduce(function(a,l){ return a+l.lineValue; }, 0);
+    var batch = {
+      batchNo: 'MB-' + new Date().getFullYear() + '-' + Math.floor(1000+Math.random()*9000),
+      lines: lines, totalQty: totalQty, totalValue: +totalValue.toFixed(2),
+      status: 'Draft', createdAt: new Date().toISOString().slice(0,16).replace('T',' ')
+    };
+    EFS.save(EFS.KEYS.BATCH, batch);
+    render();
+  }
+
+  function statusTrack(current){
+    var idx = STAGES.indexOf(current);
+    return STAGES.map(function(s, i){
+      var state = i < idx ? 'done' : i === idx ? 'active' : '';
+      return '<div class="pipeline-step '+state+'" style="text-align:center;"><div class="step-no">STAGE '+(i+1)+'</div><h4>'+s+'</h4></div>';
+    }).join('');
+  }
+
+  function render(){
+    var batch = EFS.load(EFS.KEYS.BATCH, null);
+    document.getElementById('noBatch').style.display = batch ? 'none' : 'block';
+    document.getElementById('batchView').style.display = batch ? 'block' : 'none';
+    if(!batch) return;
+
+    document.getElementById('batchNo').textContent = batch.batchNo;
+    document.getElementById('batchLines').textContent = batch.lines.length;
+    document.getElementById('batchQty').textContent = batch.totalQty.toLocaleString();
+    document.getElementById('batchValue').textContent = '$' + batch.totalValue.toLocaleString(undefined,{minimumFractionDigits:2, maximumFractionDigits:2});
+    var badgeClass = batch.status==='Posted' ? 'badge-good' : batch.status==='Approved' ? 'badge-blue' : batch.status==='Ready' ? 'badge-warn' : 'badge-neutral';
+    document.getElementById('batchStatus').innerHTML = '<span class="badge '+badgeClass+'">'+batch.status+'</span>';
+
+    document.getElementById('statusTrack').innerHTML = statusTrack(batch.status);
+
+    document.getElementById('batchRows').innerHTML = batch.lines.map(function(l){
+      return '<tr><td class="mono">'+l.id+'</td><td class="mono">'+l.location+'</td><td class="mono">'+(l.sku||'—')+'</td>' +
+        '<td class="mono">'+l.qty+'</td><td class="mono">$'+l.unitCost.toFixed(2)+'</td><td class="mono">$'+l.lineValue.toFixed(2)+'</td></tr>';
+    }).join('');
+
+    var advanceBtn = document.getElementById('btnAdvance');
+    var nextIdx = STAGES.indexOf(batch.status) + 1;
+    if(nextIdx < STAGES.length){
+      var labels = { 'Ready':'Mark as Ready →', 'Approved':'Approve (Finance) →', 'Posted':'Post Opening Balances →' };
+      advanceBtn.style.display = 'inline-flex';
+      advanceBtn.textContent = labels[STAGES[nextIdx]];
+      advanceBtn.onclick = function(){
+        batch.status = STAGES[nextIdx];
+        EFS.save(EFS.KEYS.BATCH, batch);
+        render();
+      };
+    } else {
+      advanceBtn.style.display = 'none';
+    }
+  }
+
+  document.getElementById('btnGenerate').addEventListener('click', generate);
+  document.getElementById('btnRegenerate').addEventListener('click', function(){
+    if(confirm('Discard this batch and generate a new snapshot from current data?')){ generate(); }
+  });
+
+  render();
+})();
+</script>
+
+</body>
+</html>
